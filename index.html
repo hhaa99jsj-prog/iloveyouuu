@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#160b19"><title>إلى رنو ❤️</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;700;900&display=swap');
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 30%,#51213e,#160b19 72%);color:#ffedf4;font-family:Cairo,sans-serif;overflow-x:hidden}
+#intro{position:fixed;inset:0;z-index:5;display:grid;place-items:center;text-align:center;padding:24px;background:radial-gradient(circle,#582744,#160b19 72%);transition:opacity .8s,transform .8s}.introbox{max-width:440px}.heartmark{font-size:64px;animation:pulse 1.2s infinite}h1{color:#ffd3e3;font-size:clamp(28px,7vw,42px)}
+button{border:0;border-radius:40px;padding:14px 34px;background:linear-gradient(135deg,#ff9fc1,#df397a);color:white;font:700 19px Cairo;box-shadow:0 8px 30px #ff6b9b55;cursor:pointer}
+#main{display:none;padding:28px 14px 55px}.content{max-width:720px;margin:auto;text-align:center;position:relative;z-index:1}.eyebrow{color:#ffabc9;font-size:14px}.headline{font-size:clamp(25px,6.5vw,42px);line-height:1.7;color:#ffe0eb;text-shadow:0 0 20px #ff72a8;margin:8px 0 16px}
+.photos{display:flex;align-items:center;justify-content:center;gap:12px;margin:12px auto 2px}.photo{position:relative;width:min(37vw,180px);aspect-ratio:1;border:3px solid #ff9fc0;border-radius:23px;overflow:hidden;background:linear-gradient(145deg,#63324d,#291627);box-shadow:0 0 22px #ff6b9c55}.photo img{width:100%;height:100%;object-fit:cover;display:block}.photo span{position:absolute;inset:0;display:grid;place-content:center;color:#ffd2e1;font-size:14px;pointer-events:none}.between{font-size:28px;color:#ff9abd}
+.bouquet{width:min(100%,540px);height:auto;display:block;margin:-8px auto -18px;filter:drop-shadow(0 12px 22px #0008);border-radius:18px}
+.poem{font-family:Amiri,serif;font-size:clamp(22px,5.5vw,30px);line-height:2;background:#ffffff0b;border:1px solid #ff9cbd55;border-radius:24px;padding:20px 14px;margin:8px auto;color:#ffe0eb}.poem p{margin:0 0 8px}.poem .last{color:#ffb4ce}.signature{color:#ffabc9;font-size:19px;margin:22px 0}
+.heart{position:fixed;bottom:-30px;color:#ff80ad;opacity:.7;pointer-events:none;animation:floatUp linear forwards;z-index:0}
+@keyframes pulse{50%{transform:scale(1.12)}}@keyframes floatUp{to{transform:translateY(-110vh) rotate(360deg);opacity:0}}@media(max-width:420px){.photos{gap:7px}.photo{border-radius:17px}}
+</style></head><body>
+<section id="intro"><div class="introbox"><div class="heartmark">💗</div><h1>فيه مفاجأة حلوة مستنياكي يا رنو</h1><p>افتحيها… معمولة من القلب</p><button id="openBtn">اضغطي هنا ❤️</button></div></section>
+<main id="main"><div class="content"><div class="eyebrow">إلى صاحبة أجمل ابتسامة 🌷</div><h2 class="headline">أحبك يا أجمل رنو شفتها في حياتي ❤️</h2>
+<div class="photos"><div class="photo"><img src="her.jpg" alt="صورتها" onerror="this.style.display='none'"><span>🌸<br>صورتها<br>her.jpg</span></div><div class="between">♡</div><div class="photo"><img src="me.jpg" alt="صورتك" onerror="this.style.display='none'"><span>❤️<br>صورتك<br>me.jpg</span></div></div>
+<video class="bouquet" id="bouquet" src="bouquet.mp4" playsinline preload="auto"></video>
+<audio id="loveSong" src="song.mp3" preload="auto" loop></audio>
+<div class="poem"><p>لو مال قلبي عن هواك نزعته<br>و شريت قلبا في هواك يذوب</p><p>آيات حبك في فؤادي أحكمت<br>من قال أني عن هواك أتوب.....</p><p class="last">فلو أني طُعنت بالفِ رمُحٍ ،نجوتُ،<br>ومتُ مِن شوقي إليكَ</p></div><div class="signature">بحبك يا رنو… النهارده وبكرة وكل يوم ❤️</div></div></main>
+<script>
+const intro=document.getElementById('intro'),main=document.getElementById('main'),bouquet=document.getElementById('bouquet'),loveSong=document.getElementById('loveSong');
+document.getElementById('openBtn').addEventListener('click',()=>{intro.style.opacity='0';intro.style.transform='scale(1.05)';setTimeout(()=>{intro.style.display='none';main.style.display='block';window.scrollTo(0,0);bouquet.play().catch(()=>{});loveSong.play().catch(()=>{});},800);setInterval(()=>{let h=document.createElement('span');h.className='heart';h.textContent=['♥','♡','🌸'][Math.floor(Math.random()*3)];h.style.left=Math.random()*100+'vw';h.style.fontSize=(15+Math.random()*22)+'px';h.style.animationDuration=(5+Math.random()*5)+'s';document.body.appendChild(h);setTimeout(()=>h.remove(),10500)},550);});
+bouquet.addEventListener('ended',()=>{bouquet.currentTime=0;bouquet.play().catch(()=>{});loveSong.play().catch(()=>{});});
+</script></body></html>
