@@ -9,7 +9,9 @@
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;700;900&display=swap');
 
-*{box-sizing:border-box}
+*{
+box-sizing:border-box;
+}
 
 body{
 margin:0;
@@ -17,7 +19,7 @@ min-height:100vh;
 background:#000;
 color:#fff;
 font-family:Cairo,sans-serif;
-overflow-x:hidden
+overflow-x:hidden;
 }
 
 #intro{
@@ -29,15 +31,17 @@ place-items:center;
 text-align:center;
 padding:24px;
 background:#000;
-transition:opacity .8s,transform .8s
+transition:opacity .8s,transform .8s;
 }
 
-.introbox{max-width:440px}
+.introbox{
+max-width:440px;
+}
 
 h1{
 color:#fff;
 font-size:clamp(30px,7vw,43px);
-margin-bottom:28px
+margin-bottom:28px;
 }
 
 button{
@@ -49,16 +53,18 @@ color:#000;
 font:700 21px Cairo;
 box-shadow:0 5px 25px #ffffff25;
 cursor:pointer;
-transition:.3s
+transition:.3s;
 }
 
-button:active{transform:scale(.95)}
+button:active{
+transform:scale(.95);
+}
 
 #main{
 display:none;
 padding:28px 14px 55px;
 background:#000;
-min-height:100vh
+min-height:100vh;
 }
 
 .content{
@@ -66,7 +72,7 @@ max-width:720px;
 margin:auto;
 text-align:center;
 position:relative;
-z-index:1
+z-index:1;
 }
 
 .headline{
@@ -74,7 +80,7 @@ font-size:clamp(25px,6.5vw,42px);
 line-height:1.7;
 color:#fff;
 text-shadow:0 0 15px #ffffff30;
-margin:8px 0 16px
+margin:8px 0 16px;
 }
 
 .photos{
@@ -82,7 +88,7 @@ display:flex;
 align-items:center;
 justify-content:center;
 gap:12px;
-margin:12px auto 2px
+margin:-10px auto 25px;
 }
 
 .photo{
@@ -93,14 +99,14 @@ border:3px solid #aaa;
 border-radius:23px;
 overflow:hidden;
 background:#111;
-box-shadow:0 0 18px #ffffff20
+box-shadow:0 0 18px #ffffff20;
 }
 
 .photo img{
 width:100%;
 height:100%;
 object-fit:cover;
-display:block
+display:block;
 }
 
 .photo span{
@@ -110,10 +116,12 @@ display:grid;
 place-content:center;
 color:#ddd;
 font-size:14px;
-pointer-events:none
+pointer-events:none;
 }
 
-.photo img:not([src=""])+span{display:none}
+.photo img:not([src=""])+span{
+display:none;
+}
 
 .between{
 font-family:Arial,sans-serif;
@@ -121,16 +129,16 @@ font-size:43px;
 font-weight:400;
 color:#fff;
 text-shadow:0 0 15px #fff8;
-line-height:1
+line-height:1;
 }
 
 .bouquet{
 width:min(100%,540px);
 height:auto;
 display:block;
-margin:-8px auto -18px;
+margin:0 auto 20px;
 filter:drop-shadow(0 12px 22px #0008);
-border-radius:18px
+border-radius:18px;
 }
 
 .poem{
@@ -142,16 +150,83 @@ border:1px solid #ffffff35;
 border-radius:24px;
 padding:20px 14px;
 margin:8px auto;
-color:#eee
+color:#eee;
 }
 
-.poem p{margin:0 0 8px}
-.poem .last{color:#fff}
+.poem p{
+margin:0 0 8px;
+}
+
+.poem .last{
+color:#fff;
+}
+
+/* العداد */
+
+.counter{
+background:#000;
+border:1px solid #444;
+border-radius:18px;
+padding:22px 12px;
+margin:28px auto 0;
+max-width:600px;
+color:#fff;
+box-shadow:0 0 20px #ffffff0a;
+}
+
+.counter h3{
+font-size:20px;
+margin:0 0 18px;
+color:#fff;
+}
+
+.counter-grid{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:8px;
+}
+
+.counter-item{
+background:#111;
+border:1px solid #333;
+border-radius:12px;
+padding:12px 4px;
+}
+
+.counter-number{
+display:block;
+color:#fff;
+font-size:clamp(20px,5vw,30px);
+font-weight:900;
+direction:ltr;
+}
+
+.counter-label{
+color:#aaa;
+font-size:12px;
+}
 
 @media(max-width:420px){
-.photos{gap:7px}
-.photo{border-radius:17px}
-.between{font-size:35px}
+.photos{
+gap:7px;
+margin-bottom:25px;
+}
+
+.photo{
+border-radius:17px;
+}
+
+.between{
+font-size:35px;
+}
+
+.counter-grid{
+gap:5px;
+}
+
+.counter-item{
+padding:10px 2px;
+}
 }
 </style>
 </head>
@@ -159,112 +234,208 @@ color:#eee
 <body>
 
 <section id="intro">
-  <div class="introbox">
-    <h1>ادخلي يا أجمل بنت</h1>
-    <button id="openBtn">بحبك</button>
-  </div>
+<div class="introbox">
+<h1>ادخلي يا أجمل بنت</h1>
+<button id="openBtn">بحبك</button>
+</div>
 </section>
 
 <main id="main">
-  <div class="content">
+<div class="content">
 
-    <h2 class="headline">
-      أحبك يا أجمل رنو شفتها في حياتي
-    </h2>
+<h2 class="headline">
+أحبك يا أجمل رنو شفتها في حياتي
+</h2>
 
-    <div class="photos">
+<div class="photos">
 
-      <div class="photo">
-        <img src="her.jpg" alt="صورتها"
-        onload="this.nextElementSibling.style.display='none'"
-        onerror="this.style.display='none'">
-        <span>صورتها<br>her.jpg</span>
-      </div>
+<div class="photo">
+<img src="her.jpg" alt="صورتها"
+onload="this.nextElementSibling.style.display='none'"
+onerror="this.style.display='none'">
+<span>صورتها<br>her.jpg</span>
+</div>
 
-      <div class="between">♡</div>
+<div class="between">♡</div>
 
-      <div class="photo">
-        <img src="me.jpg" alt="صورتك"
-        onload="this.nextElementSibling.style.display='none'"
-        onerror="this.style.display='none'">
-        <span>صورتك<br>me.jpg</span>
-      </div>
+<div class="photo">
+<img src="me.jpg" alt="صورتك"
+onload="this.nextElementSibling.style.display='none'"
+onerror="this.style.display='none'">
+<span>صورتك<br>me.jpg</span>
+</div>
 
-    </div>
+</div>
 
-    <video
-      class="bouquet"
-      id="bouquet"
-      src="bouquet.mp4"
-      playsinline
-      preload="auto">
-    </video>
+<video
+class="bouquet"
+id="bouquet"
+src="bouquet.mp4"
+playsinline
+preload="auto">
+</video>
 
-    <audio
-      id="loveSong"
-      src="song.mp3"
-      preload="auto"
-      loop>
-    </audio>
+<audio
+id="loveSong"
+src="song.mp3"
+preload="auto"
+loop>
+</audio>
 
-    <div class="poem">
-      <p>
-        لو مال قلبي عن هواك نزعته<br>
-        و شريت قلبا في هواك يذوب
-      </p>
+<div class="poem">
 
-      <p>
-        آيات حبك في فؤادي أحكمت<br>
-        من قال أني عن هواك أتوب.....
-      </p>
+<p>
+لو مال قلبي عن هواك نزعته<br>
+و شريت قلبا في هواك يذوب
+</p>
 
-      <p class="last">
-        فلو أني طُعنت بالفِ رمُحٍ ،نجوتُ،<br>
-        ومتُ مِن شوقي إليكَ
-      </p>
-    </div>
+<p>
+آيات حبك في فؤادي أحكمت<br>
+من قال أني عن هواك أتوب.....
+</p>
 
-  </div>
+<p class="last">
+فلو أني طُعنت بالفِ رمُحٍ ،نجوتُ،<br>
+ومتُ مِن شوقي إليكَ
+</p>
+
+</div>
+
+<div class="counter">
+
+<h3>بقالنا قد إيه عارفين بعض</h3>
+
+<div class="counter-grid">
+
+<div class="counter-item">
+<span class="counter-number" id="days">0</span>
+<span class="counter-label">يوم</span>
+</div>
+
+<div class="counter-item">
+<span class="counter-number" id="hours">0</span>
+<span class="counter-label">ساعة</span>
+</div>
+
+<div class="counter-item">
+<span class="counter-number" id="minutes">0</span>
+<span class="counter-label">دقيقة</span>
+</div>
+
+<div class="counter-item">
+<span class="counter-number" id="seconds">0</span>
+<span class="counter-label">ثانية</span>
+</div>
+
+</div>
+</div>
+
+</div>
 </main>
 
 <script>
+
 const intro = document.getElementById('intro');
 const main = document.getElementById('main');
 const bouquet = document.getElementById('bouquet');
 const loveSong = document.getElementById('loveSong');
 
 let replayTimer = null;
+let entered = false;
+
+/* الدخول */
 
 document.getElementById('openBtn').addEventListener('click', () => {
 
-  intro.style.opacity = '0';
-  intro.style.transform = 'scale(1.05)';
+if(entered) return;
+entered = true;
 
-  setTimeout(() => {
+intro.style.opacity = '0';
+intro.style.transform = 'scale(1.05)';
 
-    intro.style.display = 'none';
-    main.style.display = 'block';
+setTimeout(() => {
 
-    window.scrollTo(0, 0);
+intro.style.display = 'none';
+main.style.display = 'block';
 
-    bouquet.play().catch(() => {});
-    loveSong.play().catch(() => {});
+window.scrollTo(0,0);
 
-  }, 800);
+bouquet.play().catch(()=>{});
+loveSong.play().catch(()=>{});
+
+updateFriendshipCounter();
+
+},800);
 
 });
 
-// بعد انتهاء الفيديو ينتظر 5 ثوانٍ ثم يعيده من البداية
+/* إعادة الفيديو بعد 5 ثوانٍ من انتهائه */
+
 bouquet.addEventListener('ended', () => {
 
-  clearTimeout(replayTimer);
+clearTimeout(replayTimer);
 
-  replayTimer = setTimeout(() => {
-    bouquet.currentTime = 0;
-    bouquet.play().catch(() => {});
-  }, 5000);
+replayTimer = setTimeout(() => {
+
+bouquet.currentTime = 0;
+bouquet.play().catch(()=>{});
+
+},5000);
 
 });
+
+/* العداد */
+
+/*
+المدة الابتدائية:
+شهرين + 8 أيام + 5 ساعات
++ 19 دقيقة + 11 ثانية
+
+الشهر محسوب 30 يوماً.
+*/
+
+const friendshipDuration =
+(
+(
+(
+(2 * 30 + 8) * 24 + 5
+) * 60 + 19
+) * 60 + 11
+) * 1000;
+
+const friendshipStart = Date.now() - friendshipDuration;
+
+function updateFriendshipCounter(){
+
+const elapsed = Math.max(
+0,
+Date.now() - friendshipStart
+);
+
+const totalSeconds = Math.floor(elapsed / 1000);
+
+const days = Math.floor(totalSeconds / 86400);
+
+const hours = Math.floor(
+(totalSeconds % 86400) / 3600
+);
+
+const minutes = Math.floor(
+(totalSeconds % 3600) / 60
+);
+
+const seconds = totalSeconds % 60;
+
+document.getElementById('days').textContent = days;
+document.getElementById('hours').textContent = hours;
+document.getElementById('minutes').textContent = minutes;
+document.getElementById('seconds').textContent = seconds;
+
+}
+
+updateFriendshipCounter();
+
+setInterval(updateFriendshipCounter,1000);
 
 </script>
 
